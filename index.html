@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mr. Cool</title>
     <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
     <script src="script.js" defer></script>
 </head>
 <body>
@@ -30,9 +31,22 @@
             <a class="hero-button" href="#projects">See what i've done in Coding so far..<span>↗</span></a>
         </div>
         <figure class = "hero-photo">
-            <img src="assets/images/hero.jpg" alt="Portrait of Ishant Jain">
-            <figcaption>01 / Personal archive</figcaption>
-        </figure>
+           <div class="photo-frame">
+            <img class="slide" src="hero.jpg" alt="Winner">
+            <img class="slide" src="hot2.JPG" alt="Best Event fs..">
+            <img class="slide" src="hell2.jpg" alt="Looking aahh">
+            <img class="slide" src="hot.JPG" alt="First event">
+            <img class="slide" src="buddy.jpg" alt="sweetest person btw">
+            <img class="slide" src="commute.jpg" alt="networking guyss..">
+            <img class="slide" src="embarass.jpg" alt="us after 36hrs of gamedev">
+           </div>
+           <figcaption class="photo-caption">
+            <span>Personal Drive</span>
+            <span id="photo-count">01/07</span>
+            <button id="photo-toggle" type="button">Pause</button>
+            <button id="photo-next" type="button">Next ↗</button>
+           </figcaption>
+           </figure>
     </section>
     <section class = "section" id="about">
         <p class="eyebrow">01 / Introduction</p>
