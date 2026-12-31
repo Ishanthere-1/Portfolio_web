@@ -265,3 +265,17 @@ nav a:hover {
         aspect-ratio: 4/4.5;
     }
 }
+
+.photo-frame.slide {
+    opacity: 0;
+    transition: opacity 0.9s ease;
+    pointer-events: none;
+}
+.photo-frame .slide.is-active {
+    opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+    .photo-frame.slide {
+        transform: none;
+    }
+}

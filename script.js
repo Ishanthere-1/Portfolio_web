@@ -1,65 +1,83 @@
-const slides = [..document.querySelectorAll(".photo-frame.slide")];
+const slides = [...document.querySelectorAll(".photo-frame .slide")];
 const count = document.querySelector("#photo-count");
 const toggle = document.querySelector("#photo-toggle");
 const next = document.querySelector("#photo-next");
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-let current = 0;
-let playing = !reducedMotion.matches;
-let timer;
+if (slides.length && count && toggle && next) {
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let current = 0;
+  let playing = !reducedMotion.matches;
+  let timer;
 
-function showNextPhoto() {
-    if (slides.length < 2) return;
+  function showPhoto(index) {
+    current = index;
 
-    const previous = slides[current];
-    current = (current +1) % slides.length;
-    const incoming = slides[current];
-    if (window.gsap && !reducedMotion.matches) {
-        gsap.killTweenOf(slides);
-        gsap.set(slides, { opacity: 0, scale: 1});
-        gsap.set(previous, {opacity: 1});
-        gsap.fromTo(
-            incoming,
-            {opacity: 0, scale: 1.06},
-            {opacity: 1, scale: 1, duration: 1.2, ease:"power2.out" }
-        );
-        gsap.to(previous, {
-            opacity: 0,
-            duration: 1.2;
-            ease: "power2.inOut"
-        });
-    } else {
-        slides.forEach((slide, index) => {
-            slide.style.opacity = index === current ? "1" : "0";
-        });
-    }
+    slides.forEach((slide, i) => {
+      slide.classList.toggle("is-active", i === current);
+    });
 
-    count.textContent = `${String(current + 1).padStart(2,"0")} / ` + String(slides.length).padStart(2,"0"); 
-}
+    count.textContent =
+      `${String(current + 1).padStart(2, "0")} / ` +
+      String(slides.length).padStart(2, "0");
+  }
 
-function updatePlayback() {
+  function restartTimer() {
     clearInterval(timer);
     toggle.textContent = playing ? "Pause" : "Play";
+
     if (playing && !document.hidden) {
-        timer = setInterval(showNextPhoto, 5000);
+      timer = setInterval(() => {
+        showPhoto((current + 1) % slides.length);
+      }, 5000);
     }
+  }
+
+  toggle.addEventListener("click", () => {
+    playing = !playing;
+    restartTimer();
+  });
+
+  next.addEventListener("click", () => {
+    showPhoto((current + 1) % slides.length);
+    restartTimer();
+  });
+
+  document.addEventListener("visibilitychange", restartTimer);
+
+  reducedMotion.addEventListener("change", () => {
+    if (reducedMotion.matches) playing = false;
+    restartTimer();
+  });
+
+  if (slides.length < 2) {
+    playing = false;
+    toggle.hidden = true;
+    next.hidden = true;
+  }
+
+  showPhoto(0);
+  restartTimer();
 }
 
-toggle.addEventListener("click", () => {
-    playing = !playing;
-    updatePlayback();
-});
-
-next.addEventListener("click", () => {
-  showNextPhoto();
-  updatePlayback();
-});
-
-document.addEventListener("visibilitychange", updatePlayback);
-
-reducedMotion.addEventListener("change", () => {
-  if (reducedMotion.matches) playing = false;
-  updatePlayback();
-});
-
-updatePlayback();
+if (
+    window.gsap && !window.matchMedia("(prefers-reduced-motion:reduce)").matches
+) {
+    const intro = gsap.timeline({
+        defaults:{ease:"power3.out"} });
+    intro
+        .from(".hero-copy .eyebrow", {
+            y: 12, opacity: 0, duration: 0.5
+        })
+        .from(".hero-copy h1", {
+            y: 35, opacity: 0, duration: 0.9
+        }, "-=0.25")
+        .from(".hero-description", {
+            y:16, opacity: 0, duration: 0.6
+        }, "-=0.45")
+        .from(".hero-button", {
+            y:12, opacity: 0, duration: 0.5
+        }, "-=0.35")
+        .from(".hero-photo", {
+            y:24, opacity: 0, duration: 1
+        }, 0.2);
+}
