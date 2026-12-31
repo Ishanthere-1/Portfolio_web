@@ -81,3 +81,21 @@ if (
             y:24, opacity: 0, duration: 1
         }, 0.2);
 }
+
+if (
+    window.gsap && 
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+) gsap.registerPlugin(ScrollTrigger);
+{
+    gsap.utils.toArray(".journey-item").forEach((item) => {gsap.from(item. {
+        y:24,
+        opacity: 0;
+        duration: 0.7,
+        ease: "power2.out",
+      scrollTrigger: {
+        trigger: item,
+        start: "top 90%"
+      }
+    });
+    });
+}
