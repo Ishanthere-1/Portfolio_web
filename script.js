@@ -1,12 +1,21 @@
-const slides = [...document.querySelectorAll(".photo-frame .slide")];
-const count = document.querySelector("#photo-count");
-const toggle = document.querySelector("#photo-toggle");
-const next = document.querySelector("#photo-next");
+// -------------------------
+// Hero photo slideshow
+// -------------------------
 
-if (slides.length && count && toggle && next) {
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+(() => {
+  const slides = [...document.querySelectorAll(".photo-frame .slide")];
+  const count = document.querySelector("#photo-count");
+  const toggle = document.querySelector("#photo-toggle");
+  const next = document.querySelector("#photo-next");
+
+  if (!slides.length || !count || !toggle || !next) return;
+
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  );
+
   let current = 0;
-  let playing = !reducedMotion.matches;
+  let playing = !reducedMotion.matches && slides.length > 1;
   let timer;
 
   function showPhoto(index) {
@@ -50,52 +59,75 @@ if (slides.length && count && toggle && next) {
   });
 
   if (slides.length < 2) {
-    playing = false;
     toggle.hidden = true;
     next.hidden = true;
   }
 
   showPhoto(0);
   restartTimer();
+})();
+
+
+// -------------------------
+// GSAP hero entrance
+// -------------------------
+
+const reduceMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+).matches;
+
+if (window.gsap && !reduceMotion) {
+  const intro = gsap.timeline({
+    defaults: { ease: "power3.out" }
+  });
+
+  intro
+    .from(".hero-copy .eyebrow", {
+      y: 12,
+      opacity: 0,
+      duration: 0.5
+    })
+    .from(".hero-copy h1", {
+      y: 35,
+      opacity: 0,
+      duration: 0.9
+    }, "-=0.25")
+    .from(".hero-description", {
+      y: 16,
+      opacity: 0,
+      duration: 0.6
+    }, "-=0.45")
+    .from(".hero-button", {
+      y: 12,
+      opacity: 0,
+      duration: 0.5
+    }, "-=0.35")
+    .from(".hero-photo", {
+      y: 24,
+      opacity: 0,
+      duration: 1
+    }, 0.2);
 }
 
-if (
-    window.gsap && !window.matchMedia("(prefers-reduced-motion:reduce)").matches
-) {
-    const intro = gsap.timeline({
-        defaults:{ease:"power3.out"} });
-    intro
-        .from(".hero-copy .eyebrow", {
-            y: 12, opacity: 0, duration: 0.5
-        })
-        .from(".hero-copy h1", {
-            y: 35, opacity: 0, duration: 0.9
-        }, "-=0.25")
-        .from(".hero-description", {
-            y:16, opacity: 0, duration: 0.6
-        }, "-=0.45")
-        .from(".hero-button", {
-            y:12, opacity: 0, duration: 0.5
-        }, "-=0.35")
-        .from(".hero-photo", {
-            y:24, opacity: 0, duration: 1
-        }, 0.2);
-}
 
-if (
-    window.gsap && 
-    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-) gsap.registerPlugin(ScrollTrigger);
-{
-    gsap.utils.toArray(".journey-item").forEach((item) => {gsap.from(item. {
-        y:24,
-        opacity: 0;
-        duration: 0.7,
-        ease: "power2.out",
+// -------------------------
+// Journey scroll animation
+// -------------------------
+
+if (window.gsap && window.ScrollTrigger && !reduceMotion) {
+  gsap.registerPlugin(ScrollTrigger);
+
+  gsap.utils.toArray(".journey-item").forEach((item) => {
+    gsap.from(item, {
+      y: 24,
+      opacity: 0,
+      duration: 0.7,
+      ease: "power2.out",
       scrollTrigger: {
         trigger: item,
-        start: "top 90%"
+        start: "top 90%",
+        once: true
       }
     });
-    });
+  });
 }
