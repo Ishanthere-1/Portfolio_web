@@ -685,6 +685,127 @@ body {
 .site-header,
 .hero,
 .journey-section,
-.projects-section {
+.projects-section,
+.initiatives-section {
   background: transparent;
+}
+
+.initiatives-section {
+  padding: clamp(64px, 8vw, 130px) var(--gutter);
+  color: var(--ink);
+  border-top: 1px solid var(--line);
+}
+
+.initiatives-section h2 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(3rem, 6vw, 6.5rem);
+  letter-spacing: -0.06em;
+  line-height: 1;
+  margin: 16px 0 24px;
+}
+
+.initiatives-intro {
+  max-width: 540px;
+  font-size: clamp(1rem, 1.4vw, 1.3rem);
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.initiative-list {
+  margin-top: clamp(36px, 5vw, 80px);
+  border-top: 1px solid var(--line);
+}
+
+.initiative-item {
+  border-bottom: 1px solid var(--line);
+}
+
+.initiative-item summary {
+  display: grid;
+  grid-template-columns: 48px 1fr 32px;
+  align-items: center;
+  gap: 16px;
+  padding: clamp(22px, 3vw, 40px) 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.initiative-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.initiative-number {
+  font-family: "Courier New", monospace;
+  font-size: 0.8rem;
+  color: var(--rust);
+}
+
+.initiative-name {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(1.7rem, 3vw, 3rem);
+  letter-spacing: -0.04em;
+  transition: color 180ms ease;
+}
+
+.initiative-item summary:hover .initiative-name {
+  color: var(--rust);
+}
+
+.initiative-icon {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+
+.initiative-icon::before,
+.initiative-icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 1px;
+  background: var(--ink);
+  transform: translate(-50%, -50%);
+}
+
+.initiative-icon::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.initiative-item[open] .initiative-icon::after {
+  display: none;
+}
+
+.initiative-description {
+  padding: 0 0 28px 64px;
+  max-width: 680px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.initiative-item summary:focus-visible {
+  outline: 2px solid var(--rust);
+  outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+  .initiative-item summary {
+    grid-template-columns: 28px 1fr 28px;
+    gap: 10px;
+  }
+
+  .initiative-description {
+    padding-left: 38px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .initiative-name {
+    transition: none;
+  }
 }
