@@ -653,3 +653,38 @@ nav a:hover {
     gap: 16px;
   }
 }
+
+.site-header .wordmark {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+.site-header .wordmark img {
+    display: block;
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    transition: transform 200ms ease;
+}
+.site-header .wordmark:hover img {
+    transform: scale(1.06);
+}
+@media (prefers-reduced-motion: reduce) {
+    .site-header .wordmark img {
+        transition: none;
+    }
+}
+
+body {
+    background-color: #fdeed5;
+    background-image: linear-gradient(rgba(242, 238, 229, 0.94), rgba(242, 238, 229, 0.94)), url("assets/checker.svg");
+    background-size: 100% 100%, 240px 240px;
+    background-attachment: fixed;
+    background-repeat: repeat;
+}
+.site-header,
+.hero,
+.journey-section,
+.projects-section {
+  background: transparent;
+}
