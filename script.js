@@ -1,3 +1,35 @@
+// Night Mode 
+(() => {
+  const button = document.querySelector("#theme-toggle");
+  if (!button) return;
+  let saved = null;
+  try {saved = localStorage.getItem("theme"); } catch {}
+  const apply = (dark) => {
+    document.body.classList.toggle("dark", dark);
+    button.textContent = dark ? "Day" : "Night";
+  };
+  apply(saved ? saved === "dark"
+    : matchMedia("(prefers-color-scheme: dark)").matches);
+    button.addEventListener("click", () => {
+      const dark = !document.body.classList.contains("dark");
+      apply(dark);
+      try {localStorage.setItem("theme", dark ? "dark": "light"); } catch {}
+    });
+})();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 // -------------------------
 // Hero photo slideshow
 // -------------------------

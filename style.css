@@ -908,3 +908,56 @@ main > section {
 .contact-section {
     background-color: var(--paper);
 }
+
+/* checkerboard background */
+
+#home {
+    background-color: #fdeed5;
+    background-image: linear-gradient(rgba(242, 238, 229, 0.94), rgba(242, 238, 229, 0.94)), url("assets/checker.svg");
+    background-size: 100% 100%, 240px 240px;
+}
+
+#about {background: #304b35}
+#journey {background: #f6e7c6}
+#projects {background: #e5ead9}
+#initiatives {background: #f7e4d9}
+#contact {background: #7a3322; color: #f3e5c8}
+
+#contact .contact-intro {
+    color: #f3e5c8;
+}
+.journey-item{ color: var(--ink);}
+
+/* Toggle Button */
+
+#theme-toggle {
+    backgroun: none;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 6px 14px;
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+/* Night Mode */
+body.dark {
+    --paper: #1c1d19;
+    --ink: #f0eadb;
+    --muted: #b9b4a4;
+    --line:#45453b;
+    --rust: #e08a66;
+    color: var(--ink);
+    color-scheme: dark;
+    background-color: #1c1d19;
+    background-image: linear-gradient(rgba(28,29,24,0.93), rgba(28,29,25, 0.93)), url("assets/checker.svg");
+}
+body.dark #about {background: #1f3225; color: #f3e5c8;}
+body.dark #about .about-lead {color:#f3e5c8;}
+body.dark #journey { background: #2b271c;}
+body.dark #projects {background: #202a22;}
+body.dark #initiatives {background: #30231f;}
+body.dark #contact {background: #4a1f15;}
+
+body.dark .wordmark img (filter: invert(1);)
