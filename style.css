@@ -410,3 +410,42 @@ nav a:hover {
     gap: 16px;
   }
 }
+
+.projects-section {
+    padding: clamp(60px, 8vw, 130px);
+    background: var(--paper);
+    color: var(--ink);
+}
+.projects-heading {
+    margin-bottom: clamp(32px, 5vw, 80px);
+}
+.projects-heading h2 {
+    font-weight: 400;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    font-size: clamp(3rem, 6vw, 6.5rem);
+    letter-spacing: -0.06em;
+    line-height: 1;
+    margin-top: 16px;
+}
+
+/* Featured Projs */
+
+.featured-projects {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: clmap(28px, 5vw, 80px);
+    align-items: center;
+}
+.project-art {
+    display: grid;
+    place-items: center;
+    min-height: 320px;
+    aspect-ratio: 5/4;
+    overflow: hidden;
+    background: #626b43;
+    padding: 10%;
+}
+.project-window {
+    width: 100%;
+    
+}
