@@ -5,7 +5,7 @@
     --line: #d1cbbd;
     --gutter: clamp(24px, 5vw, 88px);
     --ink: #252820;
-
+}
 
 * {
     box-sizing: border-box;
@@ -155,7 +155,7 @@ nav a:hover {
 
 /* Mobile */
 
-@media (maw-width: 760px) {
+@media (max-width: 760px) {
     .site-header{
         flex-wrap: wrap;
         gap: 16px;
@@ -266,7 +266,7 @@ nav a:hover {
     }
 }
 
-.photo-frame.slide {
+.photo-frame .slide {
     opacity: 0;
     transition: opacity 0.9s ease;
     pointer-events: none;
@@ -330,7 +330,7 @@ nav a:hover {
 .about-focus {
     margin-top: 32px;
     padding-top: 20px;
-    border-top: 1bpx solid #ffffff30;
+    border-top: 1px solid #ffffff30;
 }
 .about-focus ul {
     list-style: none;
@@ -370,7 +370,7 @@ nav a:hover {
 .journey-list {
     list-style: none;
     padding: 0;
-    marging: 0;
+    margin: 0;
     border-top: 1px solid var(--line);
 }
 .journey-item {
@@ -894,4 +894,17 @@ body {
   #contact .contact-email {
     transition: none;
   }
+}
+
+/* Curtain transition */
+main > section {
+    position: relative;
+    min-height: 100svh;
+}
+.hero, 
+.journey-section,
+.projects-section,
+.initiatives-section,
+.contact-section {
+    background-color: var(--paper);
 }

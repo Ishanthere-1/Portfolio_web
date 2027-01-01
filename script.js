@@ -131,3 +131,52 @@ if (window.gsap && window.ScrollTrigger && !reduceMotion) {
     });
   });
 }
+
+/* Curtain Transition + smooth scroll */
+
+let lenis;
+if(window.Lenis && !reduceMotion) {
+  lenis = new Lenis({ lerp: 0.08 });
+  if(window.gsap && window.ScrollTrigger) {
+    lenis.on("scroll", ScrollTrigger.update);
+    gsap.ticker.add((time) => lenis.raf(time * 1000));
+    gsap.ticker.lagSmoothing(0);
+} else {
+  const raf = (time) => {
+    lenis.raf(time);
+    requestAnimationFrame(raf);
+  };
+  requestAnimationFrame(raf);
+}}
+if(window.gsap && window.ScrollTrigger && !reduceMotion) {
+  const sections = gsap.utils.toArray("main > section");
+  sections.slice(0,-1).forEach((section) => {
+    gsap.fromTo(section, { filter: "brightness(1)"},
+      {
+        filter: "brightness(0.5)",
+        ease: "none",
+        scrollTrigger: {
+          trigger: section,
+          start: "bottom bottom",
+          end: "+=100%",
+          pin: true,
+          pinSpacing: false,
+          scrub: true
+        }
+      });
+  });
+  document.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener("click", (e) => {
+      const section = document.querySelector(link.getAttribute("href"));
+      if(!section) return;
+      e.preventDefault();
+
+      const target = section.closest(".pin-spacer") || section;
+      if(lenis) lenis.scrollTo(target);
+      else target.scrollIntoView();
+    });
+  });
+  document.querySelectorAll("details").forEach((d) => {
+    d.addEventListener("toggle", () => ScrollTrigger.refresh());
+  });
+}
